@@ -1,0 +1,67 @@
+Git and GitHub for Windows | First-time setup
+
+Before you start
+Use the copy provided by your team. Extract all files to a local folder.
+Sign in to Windows as yourself. Use your own GitHub.com account.
+Have your GitHub username, browser, internet access and second factor ready.
+Accept your team's repository invitation before testing access.
+
+1. Double-click Start-Setup.cmd. Keep Setup-GitHub.ps1 beside it.
+   Run normally under your Windows account. Approve expected installer
+   prompts for Git and GitHub CLI if authorized. If blocked, contact IT.
+2. Enter your GitHub username without @. If prompted, follow GitHub's
+   browser instructions. Check the account before approving. Only use
+   the device code shown in your own setup window. Never send it to anyone.
+3. Enter your commit author name and email or press Enter twice to use
+   your username and GitHub noreply address. These appear in commits.
+4. If you need to remove an old GitHub CLI account, enter its username
+   exactly as listed. Otherwise press Enter. This does not sign out a
+   browser, an IDE, or other Windows users.
+5. Look for "Ready for GitHub HTTPS as" and your username. Close the
+   window. Open a NEW PowerShell window and run these one at a time.
+
+   git --version
+   gh --version
+   gh api --hostname github.com user --jq .login
+   git config --global user.name
+   git config --global user.email
+
+Check that the username, name and email are yours. Stop if they are wrong.
+
+Get the project once
+Replace OWNER/REPO with the name your team gives you, e.g. my-team/my-app.
+In PowerShell, go to the folder where you keep projects and run
+
+   gh repo clone OWNER/REPO
+   cd REPO
+   git remote -v
+
+Replace REPO after cd with just the project folder name. If you already
+have a local copy, open that folder instead. Check that origin uses the
+expected https://github.com/ address. Existing SSH remotes are unchanged.
+
+First change
+Start from the project's up-to-date default branch. Choose a unique branch
+name. Replace the example filename with a file you actually edited.
+
+   git switch -c myname/first-change
+   git status
+   git add -- README.md
+   git diff --cached
+   git commit -m "Update setup instructions"
+   git push -u origin HEAD
+   gh pr create --web
+
+Check the staged diff before committing. Never commit passwords or tokens.
+Later pushes on the same branch only need git push after a new commit.
+
+If setup stops
+Missing winget? Install or update App Installer through Microsoft Store
+or contact IT. Wrong account? Switch accounts in your browser and rerun.
+If clone or push fails, ask your team to check the repository name,
+invitation, organization SSO and write access. Do not share credentials.
+
+This setup uses WinGet for missing tools. It changes this Windows user's
+global Git identity, GitHub HTTPS authentication and push defaults. It
+does not publish code. The launcher uses a temporary PowerShell execution
+policy for this run only. Follow your organization's software policy.
