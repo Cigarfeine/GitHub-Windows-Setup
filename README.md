@@ -1,10 +1,26 @@
-# GitHub Windows Setup
+# GitHub setup for Windows and Ubuntu
 
-Set up Git and GitHub CLI for a Windows user with a double-click launcher. Use the same package on each PC. Each person signs in with their own GitHub.com account.
+Set up Git and GitHub CLI on Windows or Ubuntu. Use the same package on each PC. Each person signs in with their own GitHub.com account.
 
-## Set up a PC
+## Ubuntu
 
-1. Sign in to Windows as the person who will use Git. Download [the setup ZIP](https://github.com/Cigarfeine/GitHub-Windows-Setup/archive/refs/heads/main.zip) or choose **Code → Download ZIP**. You need access to this repository to download it from GitHub.
+1. [Download the ZIP](https://codeload.github.com/Cigarfeine/GitHub-Windows-Setup/zip/refs/heads/main) and extract it.
+2. Open the extracted folder containing this README. Right-click an empty area and choose **Open in Terminal**.
+3. Run the following command as your regular Ubuntu user.
+
+```bash
+bash ubuntu/setup.sh
+```
+
+4. Enter your GitHub username. If asked for a sudo password, type your Ubuntu password and press Enter. Password characters stay hidden.
+5. Follow the browser prompts if needed. Press Enter twice for the default commit details, then enter an old GitHub CLI username to remove or press Enter to skip.
+6. Look for **Ready for GitHub HTTPS**. Run `gh api --hostname github.com user --jq .login` to verify your account.
+
+Read the [Ubuntu guide](ubuntu/README.md) for installation details, account security and troubleshooting.
+
+## Windows
+
+1. Sign in to Windows as the person who will use Git. Download [the setup ZIP](https://codeload.github.com/Cigarfeine/GitHub-Windows-Setup/zip/refs/heads/main) or choose **Code → Download ZIP**.
 2. Right-click the ZIP, select **Extract All**, then open the folder containing `Start-Setup.cmd`.
 3. Double-click **Start-Setup.cmd**. Enter your GitHub username without the @ sign. If Git or GitHub CLI is missing, WinGet installs it. Approve expected installation prompts if authorized.
 4. If prompted, follow GitHub's browser sign-in instructions. Check the account before approving the device code. Never share the code.
@@ -32,7 +48,7 @@ git remote -v
 
 See [the walkthrough](READ-ME.txt) for a first push and troubleshooting.
 
-## What changes
+## Windows setup details
 
 - Requires Windows PowerShell 5.1 or later, internet access and WinGet for missing tools. Existing installations are reused.
 - Sets global Git author details, the initial branch to `main`, `push.default` to `simple` and `push.autoSetupRemote` to `true` for the current Windows user.
