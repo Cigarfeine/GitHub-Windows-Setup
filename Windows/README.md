@@ -1,26 +1,32 @@
-# Windows setup
+![Git and GitHub CLI setup for Windows](terminal.svg)
 
-Use your own Windows and GitHub accounts. Keep both setup files together in the Windows folder.
+[Download ZIP](https://codeload.github.com/Cigarfeine/GitHub-Windows-Setup/zip/refs/heads/main) · [Switch to Ubuntu](../Ubuntu/README.md) · [Troubleshooting](#troubleshooting)
 
-## First run
+## Run setup
 
-1. Sign in to Windows as the person who will use Git. Download [the setup ZIP](https://codeload.github.com/Cigarfeine/GitHub-Windows-Setup/zip/refs/heads/main) or choose **Code → Download ZIP**.
-2. Right-click the ZIP, select **Extract All**, then open **Windows** inside the extracted folder.
-3. Double-click **Start-Setup.cmd**. Enter your GitHub username without the @ sign. If Git or GitHub CLI is missing, WinGet installs it. Approve expected installation prompts if authorized.
-4. If prompted, follow GitHub's browser sign-in instructions. Check the account before approving the device code. Never share the code.
-5. Press **Enter** at both commit prompts to use your username and GitHub noreply address, or enter your preferred author name and verified email. These details appear in commits.
-6. To remove a previous GitHub CLI login, enter the old username shown in the account list. Otherwise press **Enter**. Browser and editor logins are separate.
-7. Wait for **Ready for GitHub HTTPS**. Open a new PowerShell window and check the active account and commit identity.
+Extract the ZIP. Open **Windows** and double-click [`Start-Setup.cmd`](Start-Setup.cmd). Keep [`Setup-GitHub.ps1`](Setup-GitHub.ps1) beside it. Run as the Windows user who will make commits.
+
+If Windows asks for permission, check that the installer is Git or GitHub CLI before approving.
+
+## Sign in
+
+1. Enter your GitHub username without `@`. Setup tries your saved accounts first.
+2. If you see a device code, check the username in the browser before approving. Keep the code private.
+3. Press **Enter twice** to use your username and GitHub noreply address, or enter the name and email you want people to see on your commits.
+4. Press **Enter** to keep other accounts. To sign one out of GitHub CLI, type its old username instead. Browser and editor sessions stay signed in.
+
+## Check your account
+
+When you see **Ready for GitHub HTTPS**, open a new PowerShell window and run these commands. The first prints the account used for GitHub. The next two show the author details for new commits.
 
 ```powershell
-git --version
-gh --version
 gh api --hostname github.com user --jq .login
 git config --global user.name
 git config --global user.email
 ```
 
-## First push
+<details>
+<summary><strong>Make your first push</strong></summary>
 
 Replace OWNER and REPO with a project you can write to. Choose your own branch name and replace README.md with the file you edited.
 
@@ -42,13 +48,18 @@ git push -u origin HEAD
 gh pr create --web
 ```
 
-## What changes
+</details>
+
+<details>
+<summary><strong>What changes on this computer</strong></summary>
 
 - Requires Windows PowerShell 5.1 or later, internet access and WinGet for missing tools. Existing installations are reused.
 - Sets global Git author details, the initial branch to `main`, `push.default` to `simple` and `push.autoSetupRemote` to `true` for the current Windows user.
 - Uses GitHub CLI for GitHub.com HTTPS authentication. Existing SSH remotes and repository-specific settings remain unchanged.
 - The launcher uses a temporary PowerShell execution policy for this run. Review [the script](Setup-GitHub.ps1) before running it and follow your organization's software policy.
 - Setup does not clone, create or push any project. Test on one Windows PC before distributing to a larger group.
+
+</details>
 
 ## Troubleshooting
 

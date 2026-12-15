@@ -1,27 +1,36 @@
-# Ubuntu setup
+![Git and GitHub CLI setup for Ubuntu](terminal.svg)
 
-Use your normal Ubuntu account. You need internet access and permission to use sudo if software needs installing. Each user should run setup separately. Try one machine before deploying to a group.
+[Download ZIP](https://codeload.github.com/Cigarfeine/GitHub-Windows-Setup/zip/refs/heads/main) · [Switch to Windows](../Windows/README.md) · [Troubleshooting](#troubleshooting)
 
-## First run
+## Run setup
 
-1. [Download the ZIP](https://codeload.github.com/Cigarfeine/GitHub-Windows-Setup/zip/refs/heads/main). In Files, open Downloads, right-click the ZIP and choose **Extract Here**.
-2. Open the extracted folder, then open **Ubuntu**. Right-click an empty area and choose **Open in Terminal**.
-3. Run `bash setup.sh` from this folder. If you opened the parent folder instead, run `bash Ubuntu/setup.sh`. Do not prefix either command with sudo.
-4. Enter your GitHub.com username without @. If sudo prompts for a password, enter your Ubuntu password. Nothing appears while you type.
-5. Setup tries to reuse a saved login. If a device code appears, open the link shown by GitHub CLI, check which account is signed in and enter the code. Never share it. If the wrong account opens, switch accounts in the browser before approving.
-6. After verification, press Enter twice to use your username and GitHub noreply address. You can also type your preferred author name and a verified email. Commit details are visible to people who can read the repository.
-7. To sign out an older GitHub CLI account, type its username from the displayed list. Press Enter on a new machine. This leaves browser and editor sessions alone.
-8. Wait for **Ready for GitHub HTTPS**, then check your configuration.
+Extract the ZIP. Open **Ubuntu**, right-click an empty area and choose **Open in Terminal**. Run [the script](setup.sh) as your regular user.
 
 ```bash
-git --version
-gh --version
+bash setup.sh
+```
+
+If prompted by `sudo`, enter your Ubuntu password. The terminal hides what you type. Only the installation steps need administrator access.
+
+## Sign in
+
+1. Enter your GitHub username without `@`. Setup tries your saved accounts first.
+2. If you see a device code, check the username in the browser before approving. Keep the code private.
+3. Press **Enter twice** to use your username and GitHub noreply address, or enter the name and email you want people to see on your commits.
+4. Press **Enter** to keep other accounts. To sign one out of GitHub CLI, type its old username instead. Browser and editor sessions stay signed in.
+
+## Check your account
+
+When you see **Ready for GitHub HTTPS**, run these commands. The first prints the account used for GitHub. The next two show the author details for new commits.
+
+```bash
 gh api --hostname github.com user --jq .login
 git config --global user.name
 git config --global user.email
 ```
 
-## First push
+<details>
+<summary><strong>Make your first push</strong></summary>
 
 Replace OWNER and REPO with a project you can write to. Choose your own branch name and replace README.md with the file you edited.
 
@@ -40,11 +49,16 @@ git commit -m "Update setup instructions"
 git push -u origin HEAD
 ```
 
-## What changes
+</details>
+
+<details>
+<summary><strong>What changes on this computer</strong></summary>
 
 - Missing Git is installed through APT. If GitHub CLI is missing or lacks account switching, setup installs curl and CA certificates as needed and uses the [official GitHub CLI APT repository](https://github.com/cli/cli/blob/trunk/docs/install_linux.md). A new source uses a checksum-verified keyring. The APT source remains available for updates.
 - The current user's Git defaults become HTTPS authentication through GitHub CLI for github.com, the selected author identity, main for new repositories, simple pushes and automatic upstream tracking on supported Git versions. Existing SSH remotes stay unchanged.
 - GitHub CLI can fall back to storing credentials in a plain text file when no secure credential store is available. Check [GitHub's login guidance](https://cli.github.com/manual/gh_auth_login) before signing in on a shared or headless system. Never share your GitHub CLI configuration directory.
+
+</details>
 
 ## Troubleshooting
 
