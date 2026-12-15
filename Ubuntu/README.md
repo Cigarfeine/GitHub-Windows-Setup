@@ -5,8 +5,8 @@ Use your normal Ubuntu account. You need internet access and permission to use s
 ## First run
 
 1. [Download the ZIP](https://codeload.github.com/Cigarfeine/GitHub-Windows-Setup/zip/refs/heads/main). In Files, open Downloads, right-click the ZIP and choose **Extract Here**.
-2. Open the extracted folder, then open **ubuntu**. Right-click an empty area and choose **Open in Terminal**.
-3. Run `bash setup.sh` from this folder. If you opened the parent folder instead, run `bash ubuntu/setup.sh`. Do not prefix either command with sudo.
+2. Open the extracted folder, then open **Ubuntu**. Right-click an empty area and choose **Open in Terminal**.
+3. Run `bash setup.sh` from this folder. If you opened the parent folder instead, run `bash Ubuntu/setup.sh`. Do not prefix either command with sudo.
 4. Enter your GitHub.com username without @. If sudo prompts for a password, enter your Ubuntu password. Nothing appears while you type.
 5. Setup tries to reuse a saved login. If a device code appears, open the link shown by GitHub CLI, check which account is signed in and enter the code. Never share it. If the wrong account opens, switch accounts in the browser before approving.
 6. After verification, press Enter twice to use your username and GitHub noreply address. You can also type your preferred author name and a verified email. Commit details are visible to people who can read the repository.
